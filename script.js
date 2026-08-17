@@ -19,7 +19,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!menuOverlay) {
     menuOverlay = document.createElement('div');
     menuOverlay.className = 'menu-overlay';
-    document.body.appendChild(menuOverlay);
+    if (header) {
+      header.appendChild(menuOverlay);
+    } else {
+      document.body.appendChild(menuOverlay);
+    }
   }
 
   // Mobil menü nyitás / zárás

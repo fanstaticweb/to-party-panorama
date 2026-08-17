@@ -139,6 +139,8 @@ section {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
+  z-index: 2;
 }
 
 .brand-logo {
@@ -1390,7 +1392,7 @@ section {
     height: 100%;
     background: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(4px);
-    z-index: 1040;
+    z-index: 1;
     opacity: 0;
     visibility: hidden;
     transition: var(--transition);
