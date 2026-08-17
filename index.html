@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tó-Party Panoráma Panzió & Wellness - Kiszombor</title>
+
+  <!-- Fonts & Icons & Flatpickr -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for beautiful icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- STICKY NAVBAR -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar">
+      <a href="#" class="brand-logo">TÓ-PARTY<span>PANORÁMA</span></a>
+
+      <div class="nav-links-wrapper" id="navLinksWrapper">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">A Panzióról</a></li>
+          <li><a href="#wellness">Wellness</a></li>
+          <li><a href="#rooms">Szobáink</a></li>
+          <li><a href="#services">Szolgáltatások</a></li>
+          <li><a href="#gallery">Galéria</a></li>
+          <li><a href="#contact">Kapcsolat</a></li>
+          <li><a href="#detailedFormSection" class="nav-cta">Foglalás</a></li>
+        </ul>
+      </div>
+
+      <button class="hamburger-menu" id="hamburgerBtn" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="navLinksWrapper">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- HERO SZEKCIÓ -->
+  <section class="hero" id="home">
+    <div class="hero-bg-wrapper">
+      <div class="hero-bg-image"></div>
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <span class="hero-badge">Tóparti Wellness Panzió</span>
+        <h1>Csendes pihenés a horgásztó partján</h1>
+        <p>Tapasztalja meg a természet és a kényelem tökéletes harmóniáját új építésű wellness panziónkban, Makótól mindössze 5 kilométerre.</p>
+
+        <div class="hero-features">
+          <div class="feature-item">
+            <span>Wellness</span>
+            Jakuzzi & Szauna
+          </div>
+          <div class="feature-divider"></div>
+          <div class="feature-item">
+            <span>Horgászat</span>
+            Saját horgásztó
+          </div>
+          <div class="feature-divider"></div>
+          <div class="feature-item">
+            <span>Rendezvények</span>
+            Körpanorámás kilátó
+          </div>
+        </div>
+      </div>
+
+      <!-- SZOBAVÁLASZTÓS HERO BOOKING BAR -->
+      <div class="booking-bar-wrapper">
+        <div class="booking-bar-header">
+          <h3>Foglalási Igény</h3>
+          <span class="price-tag">Közvetlen visszajelzés</span>
+        </div>
+        <div class="booking-bar">
+          <!-- 1. Szállástípus Választó -->
+          <div class="field-group">
+            <label for="barRoom">Szoba típusa</label>
+            <div class="select-wrapper">
+              <select id="barRoom">
+                <option value="Modern szoba">Modern vendégszoba (saját fürdővel)</option>
+                <option value="Családi apartman">Családi apartman (konyhával)</option>
+                <option value="Akadálymentes lakosztály">Akadálymentes lakosztály (rámpával)</option>
+                <option value="Camping / Sátorhely">Camping / Komfortos sátorhely</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 2. Intervallum Választó -->
+          <div class="field-group">
+            <label for="barDateRange">Dátumtartomány</label>
+            <div class="input-icon-wrapper">
+              <i class="far fa-calendar-alt"></i>
+              <input type="text" id="barDateRange" placeholder="Érkezés - Távozás" readonly>
+            </div>
+          </div>
+
+          <!-- 3. Gomb -->
+          <div class="field-group button-group">
+            <button type="button" id="barSubmitBtn" class="btn-booking">
+              <span>Foglalás indítása</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELŐNYÖK GRID (QUICK STATS) -->
+  <section class="quick-benefits">
+    <div class="section-container">
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-wifi"></i></div>
+          <h4>Ingyenes Wi-Fi</h4>
+          <p>Gyors internetkapcsolat a panzió teljes területén és a kertben.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-snowflake"></i></div>
+          <h4>Klimatizált Terek</h4>
+          <p>Minden szobánk és közösségi terünk egyedileg szabályozható klímával felszerelt.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-parking"></i></div>
+          <h4>Kamerás Parkoló</h4>
+          <p>Díjmentes, zárt, biztonsági kamerával megfigyelt autóparkoló.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-wheelchair"></i></div>
+          <h4>Akadálymentes</h4>
+          <p>Rámpával felszerelt lakosztályunk a mozgásukban korlátozottaknak.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A PANZIÓRÓL SZEKCIÓ -->
+  <section class="about-section" id="about">
+    <div class="section-container">
+      <div class="about-grid">
+        <div class="about-images">
+          <div class="img-wrapper main-img">
+            <img src="images/about.webp" alt="Tó-Party Panzió Épület">
+          </div>
+          <div class="img-wrapper sub-img">
+            <img src="images/jacuzzi.webp" alt="Horgásztó naplemente">
+          </div>
+        </div>
+        <div class="about-content">
+          <span class="section-subtitle">Üdvözöljük Kiszomboron</span>
+          <h2>Tó-Party Panoráma Panzió & Wellness</h2>
+          <p class="highlight-text">Makó város Hagymatikum fürdőjétől mindössze 5 km távolságra (autóval 5 perc), csodálatos természeti környezetben várjuk vendégeinket.</p>
+          <p>A nyugodt, csendes horgásztó partján épült komplexumunk ideális helyszín a tökéletes feltöltődésre. Korszerűen felszerelt, modern bútorokkal berendezett, önálló fürdőszobákkal rendelkező szobáink és apartmanjaink garantálják a maximális kényelmet. A ház melletti tó horgászati lehetőséget biztosít a kikapcsolódni vágyóknak.</p>
+
+          <div class="about-info-box">
+            <div class="info-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>Címünk:</strong>
+                <span>Kiszombor, Tó u., 6775 Magyarország</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-phone-alt"></i>
+              <div>
+                <strong>Telefon:</strong>
+                <span>+36 30 549 9212</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WELLNESS SZEKCIÓ -->
+  <section class="wellness-section" id="wellness">
+    <div class="wellness-bg-image"></div>
+    <div class="wellness-overlay"></div>
+    <div class="section-container">
+      <div class="wellness-content">
+        <span class="section-subtitle light">Testi-lelki megújulás</span>
+        <h2>Prémium Wellness Részleg</h2>
+        <p>A pihenés nálunk teljes körű. Kényeztesse érzékeit modern wellness részlegünkben, amely az aktív napok után tökéletes relaxációt nyújt.</p>
+
+        <div class="wellness-features">
+          <div class="w-feature-card">
+            <div class="w-icon"><i class="fas fa-hot-tub-person"></i></div>
+            <div class="w-text">
+              <h4>Csúcskategóriás Jakuzzi</h4>
+              <p>5 személyes luxus masszázsmedence erős hidromasszázzsal, oxigén- és fényterápiával a tökéletes ellazulásért.</p>
+            </div>
+          </div>
+
+          <div class="w-feature-card">
+            <div class="w-icon"><i class="fas fa-spa"></i></div>
+            <div class="w-text">
+              <h4>Infra Szauna</h4>
+              <p>3 személyes modern szauna, amely méregtelenít, javítja a keringést és kíméletesen melegíti át a testet.</p>
+            </div>
+          </div>
+
+          <div class="w-feature-card">
+            <div class="w-icon"><i class="fas fa-couch"></i></div>
+            <div class="w-text">
+              <h4>Relaxációs Tér</h4>
+              <p>Hangulatfénnyel megvilágított, pihentető lounge kényelmes nyugágyakkal, TV-vel, zenehallgatási lehetőséggel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SZOBÁK SZEKCIÓ -->
+  <section class="rooms-section" id="rooms">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-subtitle">Szálláslehetőségek</span>
+        <h2>Szobáink & Kemping</h2>
+        <p>Találja meg az Ön számára tökéletes elhelyezést a modern, igényesen berendezett szobáink vagy sátorhelyeink között.</p>
+      </div>
+
+      <div class="rooms-grid">
+        <!-- Szoba 1 -->
+        <div class="room-card">
+          <div class="room-image">
+            <img src="images/room-1.webp" alt="Modern Szoba">
+            <span class="room-tag">Népszerű</span>
+          </div>
+          <div class="room-details">
+            <h3>Modern Vendégszoba</h3>
+            <p class="room-desc">Igényesen berendezett, modern bútorokkal felszerelt szoba saját, önálló fürdőszobával, klímával és TV-vel.</p>
+            <ul class="room-specs">
+              <li><i class="fas fa-bath"></i> Saját fürdő</li>
+              <li><i class="fas fa-snowflake"></i> Klíma</li>
+              <li><i class="fas fa-tv"></i> Síkképernyős TV</li>
+            </ul>
+            <a href="#detailedFormSection" class="btn-room" data-room="Modern szoba">Foglalás</a>
+          </div>
+        </div>
+
+        <!-- Szoba 2 -->
+        <div class="room-card">
+          <div class="room-image">
+            <img src="images/room-2.webp" alt="Családi Apartman">
+          </div>
+          <div class="room-details">
+            <h3>Családi Apartman</h3>
+            <p class="room-desc">Tágas kialakítású apartmanok korszerűen és teljesen felszerelt konyhával, családok vagy baráti társaságok részére.</p>
+            <ul class="room-specs">
+              <li><i class="fas fa-utensils"></i> Felszerelt konyha</li>
+              <li><i class="fas fa-users"></i> Tágas tér</li>
+              <li><i class="fas fa-snowflake"></i> Klíma</li>
+            </ul>
+            <a href="#detailedFormSection" class="btn-room" data-room="Családi apartman">Foglalás</a>
+          </div>
+        </div>
+
+        <!-- Szoba 3 -->
+        <div class="room-card">
+          <div class="room-image">
+            <img src="images/room-3.webp" alt="Akadálymentes Lakosztály">
+          </div>
+          <div class="room-details">
+            <h3>Akadálymentes Lakosztály</h3>
+            <p class="room-desc">Teljes körűen akadálymentesített, rámpával megközelíthető lakosztály a maximális kényelemért és biztonságért.</p>
+            <ul class="room-specs">
+              <li><i class="fas fa-wheelchair"></i> Akadálymentesített</li>
+              <li><i class="fas fa-road"></i> Bejárati rámpa</li>
+              <li><i class="fas fa-bath"></i> Tágas fürdő</li>
+            </ul>
+            <a href="#detailedFormSection" class="btn-room" data-room="Akadálymentes lakosztály">Foglalás</a>
+          </div>
+        </div>
+
+        <!-- Szoba 4 -->
+        <div class="room-card">
+          <div class="room-image">
+            <img src="images/room-4.webp" alt="Camping és sátrak">
+            <span class="room-tag season">Tavasztól-Őszig</span>
+          </div>
+          <div class="room-details">
+            <h3>Camping & Sátorhely</h3>
+            <p class="room-desc">Akár 40 fő részére magas, modern, komfortosan felszerelt sátrainkban és kijelölt sátorhelyeinken biztosítunk szállást.</p>
+            <ul class="room-specs">
+              <li><i class="fas fa-campground"></i> Modern sátrak</li>
+              <li><i class="fas fa-users"></i> 40 fő kapacitás</li>
+              <li><i class="fas fa-tree"></i> Természeti környezet</li>
+            </ul>
+            <a href="#detailedFormSection" class="btn-room" data-room="Camping / Sátorhely">Foglalás</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RENDEZVÉNYEK ÉS AKTÍV KIKAPCSOLÓDÁS -->
+  <section class="services-section" id="services">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-subtitle">Rendezvények & Szabadidő</span>
+        <h2>Rendezvények, Grillezés és Aktív Programok</h2>
+        <p>A panzió területe kiválóan alkalmas baráti, családi és céges összejövetelek lebonyolítására, valamint aktív kikapcsolódásra.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-glass-cheers"></i></div>
+          <h3>Rendezvényhelyszín</h3>
+          <p>Házunk teljes egészében bérelhető baráti-, családi-, munkahelyi rendezvények, születésnapok, osztálytalálkozók, bulik és csapatépítők számára. A tágas közösségi tér kiváló a szórakozáshoz.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-binoculars"></i></div>
+          <h3>Kilátótorony</h3>
+          <p>Saját körpanorámás kilátónkból lélegzetelállító kilátás nyílik a horgásztóra és a környező tájra. Ideális helyszín naplemente nézéshez vagy fotózáshoz.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-fire-burner"></i></div>
+          <h3>Kemence & Grill-terasz</h3>
+          <p>Az árnyas grill-teraszon beépített kemence, kerti sütő- és főzőeszközök állnak rendelkezésre. A pázsitos parkban kempingezés, kerti sütés-főzés is megvalósítható.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-table-tennis-paddle-ball"></i></div>
+          <h3>Aktív Szabadidő</h3>
+          <p>A pázsitos parkban ping-pong, csocsó áll rendelkezésre. Emellett biztosítunk kerékpárokat, társasjátékokat, tévét, DVD-t, rádiót a felhőtlen szórakozásért.</p>
+        </div>
+      </div>
+
+      <!-- SZERVEZETT PROGRAMOK -->
+      <div class="organized-programs-box">
+        <h3>Programszervezés az Ön igényei szerint</h3>
+        <p>Kérésére megszervezzük szabadidős és kulturális programjait a környéken:</p>
+        <div class="programs-tags">
+          <span class="tag"><i class="fas fa-fish"></i> Horgászat</span>
+          <span class="tag"><i class="fas fa-horse"></i> Lovaglás & kocsikázás</span>
+          <span class="tag"><i class="fas fa-cow"></i> Állatfarm látogatás</span>
+          <span class="tag"><i class="fas fa-cheese"></i> Tej- & sajtkóstoló</span>
+          <span class="tag"><i class="fas fa-palette"></i> Kézműves foglalkozások</span>
+          <span class="tag"><i class="fas fa-bicycle"></i> Kerékpártúrák</span>
+          <span class="tag"><i class="fas fa-water"></i> Gyógyfürdő & Kalandpark</span>
+          <span class="tag"><i class="fas fa-utensils"></i> Kerti sütés-főzés & étkezés</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SZÉP KÁRTYA BANNER -->
+  <section class="szep-card-banner">
+    <div class="section-container">
+      <div class="szep-flex">
+        <div class="szep-text">
+          <h3>Nálunk SZÉP Kártyával is fizethet!</h3>
+          <p>Elfogadjuk mindhárom kibocsátó kártyáját a szállás és wellness szolgáltatásokra.</p>
+        </div>
+        <div class="szep-logos">
+          <div class="logo-box">OTP SZÉP Kártya</div>
+          <div class="logo-box">K&H SZÉP Kártya</div>
+          <div class="logo-box">MKB SZÉP Kártya</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALÉRIA -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-subtitle">Pillanatképek</span>
+        <h2>Galéria</h2>
+        <p>Tekintse meg a panzióról, a wellness részlegről és a gyönyörű tóról készült képeinket.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600&q=80" alt="Panzió hangulat">
+          <div class="gallery-overlay-hover"><i class="fas fa-search-plus"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80" alt="Szoba részlet">
+          <div class="gallery-overlay-hover"><i class="fas fa-search-plus"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" alt="Wellness jakuzzi">
+          <div class="gallery-overlay-hover"><i class="fas fa-search-plus"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1506084868230-bb9d95c24759?auto=format&fit=crop&w=600&q=80" alt="Tóparti pihenő">
+          <div class="gallery-overlay-hover"><i class="fas fa-search-plus"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1561501900-3701fa6a0864?auto=format&fit=crop&w=600&q=80" alt="Kerti grillezés">
+          <div class="gallery-overlay-hover"><i class="fas fa-search-plus"></i></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=600&q=80" alt="Camping sátor">
+          <div class="gallery-overlay-hover"><i class="fas fa-search-plus"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOGLALÁSI ŰRLAP SZEKCIÓ -->
+  <section id="detailedFormSection" class="detailed-form-section">
+    <div class="form-container">
+      <h2>Foglalási Igény Véglegesítése</h2>
+      <p>Kérjük, adja meg adatait és a kívánt időpontot. Küldés után munkatársunk hamarosan felveszi Önnel a kapcsolatot!</p>
+
+      <form id="bookingForm" name="reszletes-foglalas" method="POST" data-netlify="true">
+        <!-- Szükséges rejtett mezők -->
+        <input type="hidden" name="form-name" value="reszletes-foglalas" />
+        <input type="hidden" id="checkIn" name="checkIn">
+        <input type="hidden" id="checkOut" name="checkOut">
+
+        <!-- 1. Sor: Szoba és Dátum (Szinkronizálva a felsővel) -->
+        <div class="form-row">
+          <div class="field-group">
+            <label for="mainRoom">Kiválasztott szoba:</label>
+            <div class="select-wrapper">
+              <select id="mainRoom" name="room" required>
+                <option value="Modern szoba">Modern vendégszoba (saját fürdővel)</option>
+                <option value="Családi apartman">Családi apartman (konyhával)</option>
+                <option value="Akadálymentes lakosztály">Akadálymentes lakosztály (rámpával)</option>
+                <option value="Camping / Sátorhely">Camping / Komfortos sátorhely</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="mainDateRange">Időtartam:</label>
+            <div class="input-icon-wrapper">
+              <i class="far fa-calendar-alt"></i>
+              <input type="text" id="mainDateRange" placeholder="Dátumok kiválasztása..." readonly required>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Sor: Név és E-mail -->
+        <div class="form-row">
+          <div class="field-group">
+            <label for="guestName">Teljes név *</label>
+            <div class="input-icon-wrapper">
+              <i class="far fa-user"></i>
+              <input type="text" id="guestName" name="guestName" placeholder="Pl. Kovács János" required>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="guestEmail">E-mail cím *</label>
+            <div class="input-icon-wrapper">
+              <i class="far fa-envelope"></i>
+              <input type="email" id="guestEmail" name="guestEmail" placeholder="janos@example.com" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Sor: Telefon és Vendégek száma -->
+        <div class="form-row">
+          <div class="field-group">
+            <label for="guestPhone">Telefonszám *</label>
+            <div class="input-icon-wrapper">
+              <i class="fas fa-phone-alt"></i>
+              <input type="tel" id="guestPhone" name="guestPhone" placeholder="+36 30 123 4567" required>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="guestCount">Vendégek száma</label>
+            <div class="select-wrapper">
+              <select id="guestCount" name="guestCount">
+                <option value="1 fő">1 fő</option>
+                <option value="2 fő" selected>2 fő</option>
+                <option value="3 fő">3 fő</option>
+                <option value="4 fő">4 fő</option>
+                <option value="Több mint 4 fő">Több mint 4 fő</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Üzenet mező -->
+        <div class="field-group">
+          <label for="message">Megjegyzés / Különleges kérés</label>
+          <textarea id="message" name="message" rows="4" placeholder="Pl. Érkezés várható ideje, gyermekágy igénye, egyéb kérdések..."></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit-main">
+          <span>Foglalási Igény Elküldése</span>
+          <i class="far fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ELÉRHETŐSÉG ÉS TÉRKÉP SZEKCIÓ -->
+  <section class="contact-section" id="contact">
+    <div class="section-container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Kapcsolat & Információ</h2>
+          <p>Kérdése van? Keressen minket bizalommal az alábbi elérhetőségek bármelyikén, vagy küldjön üzenetet a foglalási űrlapon keresztül!</p>
+
+          <ul class="contact-details-list">
+            <li>
+              <div class="c-icon"><i class="fas fa-map-marked-alt"></i></div>
+              <div class="c-text">
+                <strong>Címünk</strong>
+                <span>Kiszombor, Tó u., 6775 Magyarország</span>
+              </div>
+            </li>
+            <li>
+              <div class="c-icon"><i class="fas fa-phone-alt"></i></div>
+              <div class="c-text">
+                <strong>Telefon</strong>
+                <span><a href="tel:+36305499212">+36 30 549 9212</a></span>
+              </div>
+            </li>
+            <li>
+              <div class="c-icon"><i class="fas fa-envelope"></i></div>
+              <div class="c-text">
+                <strong>E-mail</strong>
+                <span>info@topartypanzio.hu</span>
+              </div>
+            </li>
+            <li>
+              <div class="c-icon"><i class="fas fa-clock"></i></div>
+              <div class="c-text">
+                <strong>Nyitvatartás</strong>
+                <span>Egész évben (Camping: tavasztól őszig)</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="contact-map">
+          <!-- Responsive Google Maps Embed -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2762.6105436660604!2d20.4137255!3d46.178385499999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4744036f0490b4d1%3A0xe54dbe55df987e9!2zS2lzem9tYm9yLCBUw7MgdXRjYSwgNjc3NQ!5e0!3m2!1shu!2shu!4v1700000000000!5m2!1shu!2shu"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Tó-Party Panoráma Panzió Google Térkép">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LÁBLÉC -->
+  <footer class="site-footer">
+    <div class="section-container">
+      <div class="footer-flex">
+        <div class="footer-brand">
+          <a href="#" class="brand-logo">TÓ-PARTY<span>PANORÁMA</span></a>
+          <p>Kellemes pihenés és wellness élmények Kiszomboron.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigáció</h4>
+          <ul>
+            <li><a href="#about">A Panzióról</a></li>
+            <li><a href="#wellness">Wellness</a></li>
+            <li><a href="#rooms">Szobáink</a></li>
+            <li><a href="#services">Szolgáltatások</a></li>
+            <li><a href="#contact">Kapcsolat</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Tó-Party Panoráma Panzió & Wellness. Minden jog fenntartva.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLATPICKR JS & LOCALE -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/hu.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

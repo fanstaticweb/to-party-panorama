@@ -1,0 +1,1483 @@
+:root {
+  --accent-green: #1b3b2b;
+  --accent-green-hover: #12281d;
+  --accent-green-light: #2b5540;
+  --accent-gold: #c5a059;
+  --accent-gold-hover: #b08d46;
+  --accent-gold-light: #fdfaf4;
+  --text-main: #1a202c;
+  --text-muted: #64748b;
+  --text-light: #f8fafc;
+  --border-color: #e2e8f0;
+  --border-focus: #1b3b2b;
+  --bg-input: #ffffff;
+  --bg-light: #f8faf9;
+  --bg-dark: #0f2017;
+  --radius: 12px;
+  --radius-lg: 24px;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- RESET & ALAPOK --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Hogy a sticky header ne takarja a szekciók tetejét */
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--bg-light);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+/* --- SZEKCIÓK KÖZÖS STÍLUSAI --- */
+section {
+  padding: 100px 0;
+}
+
+.section-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px auto;
+}
+
+.section-subtitle {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.section-subtitle.light {
+  color: #dfbe82;
+}
+
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  color: var(--accent-green);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* --- GOMBOK --- */
+.btn-booking, .btn-submit-main, .btn-room {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--accent-green);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+/* --- STICKY NAVBAR --- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 24px 0;
+  transition: var(--transition);
+}
+
+.site-header.scrolled {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 14px 0;
+  box-shadow: var(--shadow);
+}
+
+.navbar {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-logo {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+}
+
+.site-header.scrolled .brand-logo {
+  color: var(--accent-green);
+}
+
+.brand-logo span {
+  color: var(--accent-gold);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 8px 0;
+  position: relative;
+}
+
+.site-header.scrolled .nav-links a {
+  color: var(--text-main);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-gold);
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--accent-gold) !important;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links .nav-cta {
+  background-color: var(--accent-gold);
+  color: #ffffff !important;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(197, 160, 89, 0.3);
+}
+
+.nav-links .nav-cta:hover {
+  background-color: var(--accent-gold-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(197, 160, 89, 0.4);
+}
+
+.nav-links .nav-cta::after {
+  display: none;
+}
+
+/* HAMBURGER MENÜ GOMB */
+.hamburger-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1100;
+  padding: 0;
+}
+
+.hamburger-menu span {
+  width: 100%;
+  height: 2px;
+  background-color: #ffffff;
+  transition: var(--transition);
+  transform-origin: left center;
+}
+
+.site-header.scrolled .hamburger-menu span {
+  background-color: var(--text-main);
+}
+
+/* --- HERO SZEKCIÓ --- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 160px 0 80px 0;
+  overflow: hidden;
+}
+
+.hero-bg-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.hero-bg-image {
+  width: 100%;
+  height: 100%;
+  background: url('images/hero-bg.webp') center/cover no-repeat;
+  transform: scale(1.03);
+  animation: slowZoom 20s infinite alternate;
+}
+
+@keyframes slowZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(15, 32, 23, 0.85) 0%, rgba(10, 15, 12, 0.60) 100%);
+}
+
+.hero-container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 48px;
+  align-items: center;
+  z-index: 10;
+}
+
+.hero-content {
+  color: #ffffff;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 24px;
+}
+
+.hero-content h1 {
+  font-family: var(--font-serif);
+  font-size: 3.75rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 40px;
+  max-width: 580px;
+}
+
+.hero-features {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.hero-features .feature-item {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.hero-features .feature-item span {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: #ffffff;
+  font-weight: 600;
+  text-transform: none;
+  margin-bottom: 2px;
+}
+
+.hero-features .feature-divider {
+  width: 1px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- BOOKING BAR HERO KÁRTYA --- */
+.booking-bar-wrapper {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  width: 100%;
+}
+
+.booking-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+}
+
+.booking-bar-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--accent-green);
+}
+
+.price-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.booking-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* --- EGYSÉGES ŰRLAP MEZŐK --- */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-group label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.select-wrapper, .input-icon-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select-wrapper::after {
+  content: '\f078';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent-green);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+  width: 100%;
+  height: 54px;
+  padding: 0 20px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text-main);
+  outline: none;
+  background-color: var(--bg-input);
+  transition: var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.input-icon-wrapper i {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.input-icon-wrapper input {
+  padding-left: 48px;
+}
+
+.field-group select {
+  padding-right: 48px;
+  cursor: pointer;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 4px rgba(27, 59, 43, 0.08);
+}
+
+.btn-booking {
+  width: 100%;
+  height: 54px;
+  font-size: 16px;
+  box-shadow: 0 4px 14px rgba(27, 59, 43, 0.2);
+}
+
+.btn-booking:hover {
+  background-color: var(--accent-green-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(27, 59, 43, 0.3);
+}
+
+/* --- QUICK STATS / ELŐNYÖK --- */
+.quick-benefits {
+  background-color: #ffffff;
+  padding: 60px 0;
+  position: relative;
+  z-index: 20;
+  margin-top: -30px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.benefit-card {
+  text-align: center;
+  padding: 20px 10px;
+  transition: var(--transition);
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+}
+
+.benefit-icon {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(197, 160, 89, 0.1);
+  color: var(--accent-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+  font-size: 24px;
+}
+
+.benefit-card h4 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--accent-green);
+  margin-bottom: 10px;
+}
+
+.benefit-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* --- A PANZIÓRÓL --- */
+.about-section {
+  background-color: var(--bg-light);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-images {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-wrapper {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.img-wrapper:hover img {
+  transform: scale(1.05);
+}
+
+.main-img {
+  width: 85%;
+  height: 480px;
+  margin-right: 15%;
+}
+
+.sub-img {
+  position: absolute;
+  bottom: -40px;
+  right: 0;
+  width: 50%;
+  height: 280px;
+  border: 8px solid #ffffff;
+}
+
+.about-content h2 {
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  color: var(--accent-green);
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+.highlight-text {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--accent-green-light);
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  color: var(--text-muted);
+  margin-bottom: 30px;
+}
+
+.about-info-box {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--accent-gold);
+}
+
+.info-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.info-item i {
+  color: var(--accent-gold);
+  font-size: 20px;
+  margin-top: 4px;
+}
+
+.info-item strong {
+  display: block;
+  font-size: 14px;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.info-item span {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+/* --- WELLNESS RÉSZLEG --- */
+.wellness-section {
+  position: relative;
+  color: #ffffff;
+  padding: 120px 0;
+}
+
+.wellness-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+  z-index: -2;
+}
+
+.wellness-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(15, 32, 23, 0.95) 30%, rgba(15, 32, 23, 0.6) 100%);
+  z-index: -1;
+}
+
+.wellness-content {
+  max-width: 650px;
+}
+
+.wellness-content h2 {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  margin-bottom: 20px;
+  line-height: 1.15;
+}
+
+.wellness-content p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+.wellness-features {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.w-feature-card {
+  display: flex;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 24px;
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.w-feature-card:hover {
+  transform: translateX(10px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(197, 160, 89, 0.3);
+}
+
+.w-icon {
+  font-size: 32px;
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.w-text h4 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.w-text p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+/* --- SZOBÁK RÉSZLEG --- */
+.rooms-section {
+  background-color: #ffffff;
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.room-card {
+  background-color: var(--bg-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+.room-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(197, 160, 89, 0.25);
+}
+
+.room-image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.room-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.room-card:hover .room-image img {
+  transform: scale(1.05);
+}
+
+.room-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background-color: var(--accent-gold);
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.room-tag.season {
+  background-color: var(--accent-green-light);
+}
+
+.room-details {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.room-details h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--accent-green);
+  margin-bottom: 12px;
+}
+
+.room-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.room-specs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.room-specs li {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.room-specs li i {
+  color: var(--accent-gold);
+}
+
+.btn-room {
+  width: 100%;
+  height: 46px;
+  font-size: 14px;
+  border: 1.5px solid var(--accent-green);
+  background: transparent;
+  color: var(--accent-green);
+}
+
+.btn-room:hover {
+  background-color: var(--accent-green);
+  color: #ffffff;
+}
+
+/* --- RENDEZVÉNYEK & SZOLGÁLTATÁSOK --- */
+.services-section {
+  background-color: var(--bg-light);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.service-card {
+  background-color: #ffffff;
+  padding: 36px 24px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(197, 160, 89, 0.25);
+}
+
+.service-icon {
+  font-size: 32px;
+  color: var(--accent-gold);
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--accent-green);
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.organized-programs-box {
+  background-color: var(--accent-green);
+  color: #ffffff;
+  padding: 48px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.organized-programs-box h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--accent-gold);
+  margin-bottom: 12px;
+}
+
+.organized-programs-box p {
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 28px;
+}
+
+.programs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.programs-tags .tag {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.programs-tags .tag:hover {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+  transform: translateY(-2px);
+}
+
+/* --- SZÉP KÁRTYA BANNER --- */
+.szep-card-banner {
+  background-color: var(--accent-gold-light);
+  border-top: 1px solid #f2e7d3;
+  border-bottom: 1px solid #f2e7d3;
+  padding: 50px 0;
+}
+
+.szep-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.szep-text h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--accent-green);
+  margin-bottom: 8px;
+}
+
+.szep-text p {
+  color: var(--text-muted);
+}
+
+.szep-logos {
+  display: flex;
+  gap: 16px;
+}
+
+.logo-box {
+  background: #ffffff;
+  border: 1.5px solid #ebdcb9;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent-green);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+}
+
+/* --- GALÉRIA SZEKCIÓ --- */
+.gallery-section {
+  background-color: #ffffff;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gallery-item {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.gallery-overlay-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(27, 59, 43, 0.6);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 24px;
+  transition: var(--transition);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-item:hover .gallery-overlay-hover {
+  opacity: 1;
+}
+
+/* --- DETAILED BOOKING FORM --- */
+.detailed-form-section {
+  background-color: var(--bg-light);
+}
+
+.form-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 50px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.form-container h2 {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  color: var(--accent-green);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.form-container p {
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 15px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 10px;
+}
+
+.form-container textarea {
+  height: 120px;
+  padding: 16px 20px;
+  resize: none;
+}
+
+.btn-submit-main {
+  width: 100%;
+  height: 54px;
+  font-size: 16px;
+  margin-top: 20px;
+  box-shadow: 0 4px 14px rgba(27, 59, 43, 0.2);
+}
+
+.btn-submit-main:hover {
+  background-color: var(--accent-green-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(27, 59, 43, 0.3);
+}
+
+.btn-submit-main:disabled {
+  background-color: var(--text-muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- CONTACT & MAP --- */
+.contact-section {
+  background-color: #ffffff;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 50px;
+  align-items: stretch;
+}
+
+.contact-info h2 {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  color: var(--accent-green);
+  margin-bottom: 20px;
+}
+
+.contact-info p {
+  color: var(--text-muted);
+  margin-bottom: 40px;
+}
+
+.contact-details-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-details-list li {
+  display: flex;
+  gap: 20px;
+}
+
+.c-icon {
+  width: 50px;
+  height: 50px;
+  background-color: rgba(197, 160, 89, 0.1);
+  color: var(--accent-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.c-text strong {
+  display: block;
+  font-size: 14px;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.c-text span, .c-text a {
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.c-text a:hover {
+  color: var(--accent-gold);
+}
+
+.contact-map {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  min-height: 400px;
+}
+
+/* --- LÁBLÉC --- */
+.site-footer {
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  padding: 80px 0 30px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-flex {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.footer-brand .brand-logo {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.footer-brand p {
+  color: rgba(255,255,255,0.6);
+  max-width: 320px;
+}
+
+.footer-links h4 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--accent-gold);
+  margin-bottom: 20px;
+}
+
+.footer-links ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.7);
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  color: var(--accent-gold);
+  padding-left: 4px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 30px;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* --- RESZPONZÍV LOGIKA --- */
+@media (max-width: 1200px) {
+  .hero-content h1 { font-size: 3.25rem; }
+  .rooms-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+
+@media (max-width: 992px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero-content {
+    text-align: center;
+  }
+  .hero-content p {
+    margin: 0 auto 30px auto;
+  }
+  .hero-features {
+    justify-content: center;
+  }
+  .booking-bar-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .about-images {
+    order: 2;
+  }
+  .main-img {
+    height: 380px;
+  }
+  .sub-img {
+    height: 220px;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .contact-map {
+    height: 350px;
+    min-height: auto;
+  }
+  .szep-flex {
+    flex-direction: column;
+    text-align: center;
+  }
+  .szep-logos {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 60px 0;
+  }
+  .section-header h2 {
+    font-size: 2.25rem;
+  }
+
+  /* MOBIL MENÜ */
+  .hamburger-menu {
+    display: flex;
+  }
+
+  .nav-links-wrapper {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 320px;
+    height: 100vh;
+    background-color: var(--bg-dark);
+    box-shadow: -10px 0 35px rgba(0, 0, 0, 0.3);
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 40px;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nav-links-wrapper.active {
+    right: 0;
+  }
+
+  /* Hamburger animáció active állapotban */
+  .hamburger-menu.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+    background-color: #ffffff;
+  }
+
+  .hamburger-menu.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger-menu.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+    background-color: #ffffff;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    width: 100%;
+  }
+
+  .nav-links a {
+    color: #ffffff !important;
+    font-size: 18px;
+    font-family: var(--font-serif);
+    width: 100%;
+    padding: 4px 0;
+  }
+
+  .nav-links .nav-cta {
+    display: inline-block;
+    text-align: center;
+    padding: 12px 0;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  /* Elmosódó overlay a menü mögött */
+  .menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1040;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+  }
+
+  .menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-features {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .hero-features .feature-divider {
+    display: none;
+  }
+
+  .booking-bar-wrapper {
+    padding: 24px;
+  }
+
+  .form-container {
+    padding: 30px 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .main-img {
+    height: 280px;
+    margin-right: 0;
+    width: 100%;
+  }
+
+  .sub-img {
+    display: none; /* Mobilon elrejtjük a kis másodlagos képet a jobb olvashatóságért */
+  }
+
+  .footer-flex {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .footer-brand p {
+    margin: 0 auto;
+  }
+}
+
+/* FLATPICKR HARMÓNIA */
+.flatpickr-calendar {
+  border-radius: 16px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+  border: none !important;
+  font-family: var(--font-sans) !important;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+  background: var(--accent-green) !important;
+  border-color: var(--accent-green) !important;
+}
+
+.flatpickr-day.inRange {
+  box-shadow: -5px 0 0 #e8f0ec, 5px 0 0 #e8f0ec !important;
+  background: #e8f0ec !important;
+}
+
+.flatpickr-day.disabled {
+  color: #cbd5e1 !important;
+  text-decoration: line-through;
+}
